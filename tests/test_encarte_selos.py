@@ -220,6 +220,33 @@ class TagsDoProdutoTests(unittest.TestCase):
                 cores = {c[:3] for c in im.convert('RGBA').get_flattened_data() if c[3] > 128}
             self.assertEqual(cores, {(0, 128, 0)})  # só o produto, sem o selo
 
+    def test_tabela_de_tamanhos_alta_com_numeros_em_texto_vira_tag_com_os_numeros(self):
+        # Fraldas: a moldura da tabela é uma imagem (mais alta que meia foto) e os números são texto do PDF
+        from modules.ofertas.encarte import extrair
+        with pymupdf.open() as doc:
+            pg = doc.new_page(width=600, height=320)
+            for x, qtds in ((0, ('52', '44')), (300, ('54', '46'))):
+                pg.insert_image(pymupdf.Rect(x+40, 80, x+140, 200), stream=png('green'))
+                pg.insert_image(pymupdf.Rect(x+105, 105, x+145, 170), stream=png('white', (40, 65), True))
+                for y, (tam, qtd) in zip((130, 150), zip(('M', 'G'), qtds)):
+                    pg.insert_text((x+108, y), tam, fontsize=8); pg.insert_text((x+124, y), qtd, fontsize=8)
+                pg.insert_image(pymupdf.Rect(x+150, 210, x+250, 268), stream=png('red', (100, 58), True))
+                pg.insert_text((x+40, 60), 'Fralda Verde Tamanhos', fontsize=10)
+                pg.insert_text((x+160, 253), '49,99', fontsize=24)
+                pg.insert_text((x+80, 252), '62,99', fontsize=17)
+            itens = extrair(doc.tobytes())
+        self.assertEqual(len(itens), 2)
+        tags = []
+        for it in itens:
+            self.assertEqual([t['tipo'] for t in it['tags']], ['Tamanhos e quantidades'])
+            with Image.open(io.BytesIO(it['png'])) as im:  # a foto fica sem a tabela
+                self.assertNotIn((255, 255, 255), {c[:3] for c in im.convert('RGBA').get_flattened_data() if c[3] > 128})
+            with Image.open(io.BytesIO(it['tags'][0]['png'])) as im:  # a tag traz os números escritos por cima
+                escuros = sum(max(c[:3]) < 90 for c in im.convert('RGB').get_flattened_data())
+            self.assertGreater(escuros, 20)
+            tags.append(it['tags'][0]['png'])
+        self.assertNotEqual(tags[0], tags[1])  # cada fralda com a sua tabela
+
     def test_imagem_pequena_em_produto_sem_alcool_e_marca(self):
         itens = self._pagina('Linguica Verde Kg')
         self.assertEqual([t['tipo'] for t in itens[0]['tags']], ['Marca'])
