@@ -105,7 +105,7 @@ def extrair_grade(page,doc,selos,objetos,imagens,spans,caracteres,precos_selo,nu
         por,de=principal[1],normal[1] if normal else ''
         notas=avisos(nome,por,de,unidade)
         area=pymupdf.Rect(r)|titulo['rect'] if titulo else pymupdf.Rect(r)
-        partes,tags=separar_tags(doc,partes,nome)  # +18, logo da marca: tags, não a foto
+        partes,tags=separar_tags(doc,partes,nome,page)  # +18, logo da marca: tags, não a foto
         com_fundo=not partes or not any(im[2] for im in partes)  # foto sai com o fundo da arte: tirar na importação
         if partes:
             # painel sem transparência com título e preços dentro (ex.: bandeja sobre fogo): só o lado da foto

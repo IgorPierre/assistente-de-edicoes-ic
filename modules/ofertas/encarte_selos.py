@@ -220,7 +220,7 @@ def extrair_pagina(page, doc):
                     promocao = {'promopreco':valor_promo[1], 'promotexto':' '.join(s[1] for s in sorted(legenda_promo,key=lambda s:(s[0].y0,s[0].x0)))}
                     area_oferta |= caixa
             lista_avisos = avisos(nome, por, de, unidade)
-            partes, tags = separar_tags(doc, partes, nome)  # +18, logo da marca: tags, não a foto
+            partes, tags = separar_tags(doc, partes, nome, page)  # +18, logo da marca: tags, não a foto
             png = _foto_sem_transparencia(page, partes, titulos, r, normal) if not any(im[2] for im in partes) else None
             if png: lista_avisos.append('Foto com o fundo do encarte: o PDF não traz o produto recortado')
             resultado.append({'nome': nome, 'por': por, 'de': de, 'unidade': unidade, **complemento, **promocao,

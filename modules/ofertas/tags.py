@@ -18,12 +18,21 @@ UNIDADE_BALAO = re.compile(r'^(?:cada|kg|un|unid\.?|pct|\d+\s?(?:g|ml|l))$', re.
 TAMANHOS = re.compile(r'^(?:RN|P|M|G|XG|XXG|XXXG|EG|EXG)$')
 
 
-def separar(doc, partes, nome=''):
-    """-> (fotos, tags): imagens bem menores que a maior parte da foto são tags, até 4. Uma parte só = sem tags."""
+def _texto_por_cima(page, rect):
+    """Quantas linhas de texto do PDF estão inteiras dentro da imagem (tabela de tamanhos: moldura em imagem, números em texto)."""
+    if page is None: return 0
+    return sum(rect.contains(r) for r, _, _ in _linhas(page))
+
+
+def separar(doc, partes, nome='', page=None):
+    """-> (fotos, tags): imagens bem menores que a maior parte da foto são tags, até 4. Uma parte só = sem tags.
+    Com a página: imagem com texto do PDF escrito por cima (tabela de tamanhos das fraldas) também é tag, mesmo
+    mais alta que meia foto; antes ela ficava grudada na foto, vazia, sem os números."""
     if len(partes) < 2: return list(partes), []
     maior = max(partes, key=lambda p: p[0].get_area())
     base = maior[0]
-    pequenas = [p for p in partes if p is not maior and p[0].height < base.height * .5 and p[0].get_area() < base.get_area() * .24]
+    pequenas = [p for p in partes if p is not maior and p[0].get_area() < base.get_area() * .24
+                and (p[0].height < base.height * .5 or _texto_por_cima(page, p[0]) >= 2)]
     pequenas = pequenas[:MAX_TAGS]  # imagens extras continuam na foto em vez de sumir
     return [p for p in partes if p not in pequenas], [_tag_imagem(doc, p, nome) for p in pequenas]
 

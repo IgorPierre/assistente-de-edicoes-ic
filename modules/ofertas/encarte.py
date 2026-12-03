@@ -277,14 +277,14 @@ def _extrair_documento(doc):
             if area_complemento: area_oferta |= area_complemento
             itens.append({'nome': nome, 'por': por, 'de': de, 'unidade': unidade, **complemento, 'avisos': avisos(nome, por, de, unidade),
                           'pagina': page.number + 1, 'area': [round(v, 1) for v in area_oferta],
-                          **_foto_e_tags(doc, [x for x in recortes if g['rect'].contains(x[0])], nome)})
+                          **_foto_e_tags(doc, [x for x in recortes if g['rect'].contains(x[0])], nome, page)})
         completar_tags(page, itens)
     return itens
 
 
-def _foto_e_tags(doc, partes, nome):
+def _foto_e_tags(doc, partes, nome, page=None):
     from .tags import separar
-    fotos, tags = separar(doc, partes, nome)
+    fotos, tags = separar(doc, partes, nome, page)
     return {'png': _foto(doc, fotos), 'tags': tags}
 
 

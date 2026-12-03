@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.17.5 — Ofertas: tabela de tamanhos das fraldas como tag — 03/12/2026
+
+- Na leitura de encartes, a tabela de tamanhos das fraldas ("Clube de desconto · Tam · Qtd · Preço") vira tag do produto com os números. A moldura da tabela é uma imagem e os valores são texto do PDF; quando a tabela era mais alta que meia foto, ela ficava grudada na foto da fralda, vazia.
+- Vale para qualquer imagem pequena com texto do PDF escrito por cima. Nos outros encartes conferidos, a leitura não mudou.
+
 ## 1.17.4 — Ofertas: data da oferta numa linha só (Hora da Feira e Hora da Carne) — 28/11/2026
 
 - Nos templates Hora da Feira e Hora da Carne, o período das ofertas fica numa linha só abaixo de "Ofertas válidas para os dias". Datas longas, como "30 de Novembro e 01 de Dezembro de 2026", quebravam para uma terceira linha que ficava escondida atrás do painel branco; agora a letra diminui o necessário para caber.
