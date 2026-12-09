@@ -271,7 +271,8 @@ anterior se falhar.
 6. **`deploy/.env`** no servidor (fora do git), na pasta do site:
    ```
    CLOCKIFY_API_KEY=...
-   INDOOR_CPUS=3.5      # só com 4 vCPU; com 2 vCPU deixe de fora (padrão 1.5)
+   INDOOR_CPUS=3.5      # só com 4 vCPU; com 2 vCPU deixe de fora (padrão 1.5); com 1 vCPU, 1
+   # vagas e memória também podem ser trocadas aqui (INDOOR_MEM, INDOOR_LEVES, INDOOR_THREADS…; ver compose.forge.yaml)
    ```
 7. **Script de deploy** do site:
    ```bash
