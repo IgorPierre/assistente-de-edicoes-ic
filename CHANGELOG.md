@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.18.1 — Ofertas: foto embaixo do selo de preço — 19/12/2026
+
+- Na leitura de encartes com grade densa, uma oferta sem foto acima do selo agora pega a foto logo abaixo dele. No encarte de Natal da Uniforça, a faixa de vinhos e destilados do rodapé tem as garrafas embaixo dos selos, e a importação parava em "Não foi possível isolar a foto de Vinho Brasileiro Almaden Frisante 750ml (Tipos)".
+- Cópias encostadas da mesma imagem vão juntas para o selo mais próximo: uma cópia do Red Label escondida atrás da Ypióca ia para a foto da cachaça.
+- Só vale para ofertas que ficavam sem foto; as demais leituras não mudam.
+
 ## 1.18.0 — Retenção de 7 dias no servidor — 10/12/2026
 
 - No servidor, edições de Imagens e Vídeos sem alteração há 7 dias são apagadas automaticamente, com as mídias e logos. O registro no Histórico continua.
