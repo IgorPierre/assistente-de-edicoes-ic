@@ -1,5 +1,25 @@
 # Histórico de versões
 
+## 1.19.0 — Vídeos numerados, fundo desfocado nas Imagens e painel de tarefas — 22/12/2026
+
+- Vídeos: com "Manter os nomes originais dos arquivos" marcado, a nova opção "Numerar" salva como "VT 1 - nome original", "VT 2 - …", na ordem da fila.
+- Imagens: "Desfocar fundo" passa a aparecer também nas opções de fundo das imagens.
+- Painel de tarefas: no modo escuro o cabeçalho ficava branco com letra branca; agora fica escuro e legível.
+- Painel de tarefas: cada tarefa concluída ganha um X (ao passar o mouse) para tirá-la da lista, como no Google Drive.
+
+## 1.18.1 — Ofertas: foto embaixo do selo de preço — 19/12/2026
+
+- Na leitura de encartes com grade densa, uma oferta sem foto acima do selo agora pega a foto logo abaixo dele. No encarte de Natal da Uniforça, a faixa de vinhos e destilados do rodapé tem as garrafas embaixo dos selos, e a importação parava em "Não foi possível isolar a foto de Vinho Brasileiro Almaden Frisante 750ml (Tipos)".
+- Cópias encostadas da mesma imagem vão juntas para o selo mais próximo: uma cópia do Red Label escondida atrás da Ypióca ia para a foto da cachaça.
+- Só vale para ofertas que ficavam sem foto; as demais leituras não mudam.
+
+## 1.18.0 — Retenção de 7 dias no servidor — 10/12/2026
+
+- No servidor, edições de Imagens e Vídeos sem alteração há 7 dias são apagadas automaticamente, com as mídias e logos. O registro no Histórico continua.
+- Nas Ofertas, os vídeos gerados há mais de 7 dias são apagados (o arquivo e o item da lista de vídeos), assim como as prévias de cartelas sem uso, que o app gera de novo quando o pedido é aberto. Pedidos, biblioteca de imagens, miniaturas, templates, modelos, encartes e lotes nunca são apagados.
+- A limpeza roda ao subir o servidor e a cada 6 horas. Edições recentes e a lista de vídeos das Ofertas mostram o aviso do prazo.
+- Ligada por `INDOOR_RETENCAO_DIAS` no `deploy/compose.yaml`. Sem a variável (app local), nada é apagado.
+
 ## 1.17.5 — Ofertas: tabela de tamanhos das fraldas como tag — 03/12/2026
 
 - Na leitura de encartes, a tabela de tamanhos das fraldas ("Clube de desconto · Tam · Qtd · Preço") vira tag do produto com os números. A moldura da tabela é uma imagem e os valores são texto do PDF; quando a tabela era mais alta que meia foto, ela ficava grudada na foto da fralda, vazia.

@@ -20,7 +20,7 @@ from version import VERSION
 from modules.images import DEFAULT, SUPPORTED, decode, dominant, encoded, render, settings
 from modules import ofertas
 from modules import videos, audio, composition, naming, export_progress, export_queue, projects, import_tasks
-from modules import eap, vector, auth, home, relatorios, relatorios_export, clockify, molduras_api, estampas_api, cartelas
+from modules import eap, vector, auth, home, relatorios, relatorios_export, clockify, molduras_api, estampas_api, cartelas, retencao
 from PIL import Image
 from storage import DATA, FERRAMENTA, ROOT, USUARIO, connect, event, get_job, init, mine, now, owner, uid
 
@@ -363,7 +363,7 @@ def api(method, path, query, raw, environ=None, background=False):
         user = USUARIO.get()
         if AUTH and not user: return dict(version=VERSION, auth=True, user=None)
         tools = auth.allowed(user, MODULES) if user else None
-        return dict(user=user and auth.public(user), brand=auth.brand(user), registraTempo=registra_tempo(user), auth=AUTH, host=socket.gethostname(), modules=[m for m in MODULES if tools is None or m['id'] in tools], videoReady=videos.available(), defaultFolder=str(Path.home() / 'Pictures'), version=VERSION, portable=bool(os.environ.get('INDOOR_PORTABLE')), nativePicker=(os.name == 'nt' or sys.platform == 'darwin') and (environ or {}).get('REMOTE_ADDR') in ('127.0.0.1','::1'))
+        return dict(user=user and auth.public(user), brand=auth.brand(user), registraTempo=registra_tempo(user), auth=AUTH, host=socket.gethostname(), modules=[m for m in MODULES if tools is None or m['id'] in tools], videoReady=videos.available(), defaultFolder=str(Path.home() / 'Pictures'), version=VERSION, portable=bool(os.environ.get('INDOOR_PORTABLE')), retencaoDias=retencao.DIAS, nativePicker=(os.name == 'nt' or sys.platform == 'darwin') and (environ or {}).get('REMOTE_ADDR') in ('127.0.0.1','::1'))
     if path.startswith('/api/atividades'):
         user = USUARIO.get()
         if not registra_tempo(user): return {'atividade': None, 'registra': False}
@@ -591,6 +591,8 @@ def api(method, path, query, raw, environ=None, background=False):
             raise ValueError('Exporte vídeos em MP4 e imagens em JPG ou PNG, em lotes separados.')
         original_names = value.get('originalNames',False)
         if not isinstance(original_names,bool): raise ValueError('Opção de nomes originais inválida.')
+        numbered = value.get('numbered',False)
+        if not isinstance(numbered,bool): raise ValueError('Opção de numeração inválida.')
         template = value.get('template')
         if original_names:
             template = None
@@ -605,6 +607,7 @@ def api(method, path, query, raw, environ=None, background=False):
             number = (' '+str(m['number'])) if value.get('queue') else (' '+str(i+1) if len(media)>1 else '')
             if original_names:
                 base = m['name'] if m['kind']=='composition' else Path(m['name'].replace('\\','/')).stem
+                if numbered: base = f"VT {m.get('number',i+1)} - {base}"
                 base = clean(base[:90])
                 name = base
                 suffix = 2
@@ -939,6 +942,7 @@ if __name__ == '__main__':
         host = os.environ.get('INDOOR_PUBLIC_URL', 'https://assistente-edicao.indoorchannel.com.br')
         print(f'Convite de superadmin (vale {auth.CONVITE_DIAS} dias): {host}/login.html?convite={auth.create_invite(sys.argv[2], superadmin=True)}')
         sys.exit()
+    retencao.iniciar(LOCK)  # só no servidor: INDOOR_RETENCAO_DIAS no deploy/compose.yaml
     if AUTH: ofertas.garantir()  # coluna owner das Ofertas existe antes do 1º cadastro (que herda os dados antigos)
     port = int(os.environ.get('INDOOR_PORT', '8080'))
     print(f'Indoor Channel: http://localhost:{port} | Rede: http://{socket.gethostname()}:{port}', flush=True)

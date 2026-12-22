@@ -75,6 +75,26 @@ def extrair_grade(page,doc,selos,objetos,imagens,spans,caracteres,precos_selo,nu
                 if any(im[1]==o[1] and abs(im[0].y0-o[0].y0)<min(im[0].height,o[0].height)*.25
                        and max(im[0].x0,o[0].x0)-min(im[0].x1,o[0].x1)<max(im[0].width,o[0].width)*.6 for o in p):
                     p.append(im);soltas.remove(im);mudou=True;break
+    # Faixa com a foto embaixo do selo, centrada nele (vinhos no rodapé do encarte de Natal Uniforça 2026):
+    # só para ofertas sem foto acima, e só com imagens que nenhuma outra oferta pegou.
+    # Cópias encostadas da mesma imagem vão juntas para o selo mais próximo do centro do grupo: uma
+    # cópia do Red Label escondida atrás da Ypióca era do whisky, não da cachaça.
+    sem_foto=[i for i in range(len(selos)) if not fotos[i]]
+    grupos_abaixo=[]
+    for im in soltas:
+        g=next((g for g in grupos_abaixo if any(im[1]==o[1] and abs(im[0].y0-o[0].y0)<min(im[0].height,o[0].height)*.25
+                and max(im[0].x0,o[0].x0)-min(im[0].x1,o[0].x1)<max(im[0].width,o[0].width)*.6 for o in g)),None)
+        if g:g.append(im)
+        else:grupos_abaixo.append([im])
+    for g in grupos_abaixo:
+        caixa=pymupdf.Rect(g[0][0])
+        for im in g[1:]:caixa|=im[0]
+        op=[(abs(centro(caixa).x-centro(selos[i][0]).x),i) for i in sem_foto
+            if selos[i][0].y1-2<=caixa.y0<selos[i][0].y1+selos[i][0].height*1.5
+            and abs(centro(caixa).x-centro(selos[i][0]).x)<selos[i][0].width]
+        if op:
+            fotos[min(op)[1]].extend(g)
+            for im in g:soltas.remove(im)
     # Imagem pequena solta dentro de um painel de uma oferta só (o +18 no canto do destaque do whisky):
     # é dessa oferta e vira tag. Só junta a quem já tem foto, para a tag nunca virar a foto do produto.
     for im in soltas:
