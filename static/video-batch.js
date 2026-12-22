@@ -83,15 +83,19 @@ const originalNamesLabel=document.createElement('label');originalNamesLabel.clas
 originalNamesLabel.innerHTML='<input id="original-video-names" type="checkbox"> Manter os nomes originais dos arquivos';
 const originalNamesHelp=document.createElement('p');originalNamesHelp.className='help';originalNamesHelp.id='original-video-names-help';originalNamesHelp.hidden=true;
 originalNamesHelp.textContent='Uma fonte: nome do arquivo original, com saída .mp4. Várias fontes: nome da timeline. Nomes repetidos recebem (2), (3)…';
-$('export-name').before(originalNamesLabel,originalNamesHelp);
+const numberedNamesLabel=document.createElement('label');numberedNamesLabel.className='check';numberedNamesLabel.id='numbered-video-names-label';numberedNamesLabel.hidden=true;
+numberedNamesLabel.innerHTML='<input id="numbered-video-names" type="checkbox"> Numerar: VT 1 - nome original, VT 2 - …';
+$('export-name').before(originalNamesLabel,numberedNamesLabel,originalNamesHelp);
 function syncOriginalVideoNames(){
  const video=editorKind==='video';originalNamesLabel.hidden=originalNamesHelp.hidden=!video;
+ numberedNamesLabel.hidden=!video||!$('original-video-names').checked;
  $('export-name').disabled=video&&$('original-video-names').checked;
 }
 $('original-video-names').onchange=()=>{syncOriginalVideoNames();schedulePlan();};
+$('numbered-video-names').onchange=schedulePlan;
 const batchOpenExport=openExport,batchExportValues=exportValues;
 openExport=async function(){
- $('original-video-names').checked=!!job?.meta?.originalNames;syncOriginalVideoNames();
+ $('original-video-names').checked=!!job?.meta?.originalNames;$('numbered-video-names').checked=!!job?.meta?.numberedNames;syncOriginalVideoNames();
  return batchOpenExport();
 };
-exportValues=function(){const values=batchExportValues();if(editorKind==='video')values.originalNames=$('original-video-names').checked;return values;};
+exportValues=function(){const values=batchExportValues();if(editorKind==='video'){values.originalNames=$('original-video-names').checked;values.numbered=values.originalNames&&$('numbered-video-names').checked;}return values;};

@@ -1,6 +1,6 @@
 /* Painel de tarefas (estilo Google Drive) — mesmos tokens do style.css: cabeçalho ink, progresso verde. */
 .tarefas{position:fixed;right:24px;bottom:24px;z-index:31;width:360px;max-width:calc(100vw - 32px);background:var(--bg-ffffff,white);border-radius:12px;box-shadow:0 12px 40px var(--ui-1a1a3933,#1a1a3933),0 0 0 1px var(--ui-1a1a390d,#1a1a390d);overflow:hidden;animation:tarefas-entra .22s var(--motion,ease-out)}
-.tarefas header{display:flex;align-items:center;gap:4px;background:var(--ink,var(--bg-1a1a39,#1a1a39));color:var(--fg-ffffff,white);padding:10px 8px 10px 16px}
+.tarefas header{display:flex;align-items:center;gap:4px;background:var(--bg-1a1a39,#1a1a39);color:var(--fg-ffffff,white);padding:10px 8px 10px 16px}
 .tarefas header strong{flex:1;font-size:13px;font-weight:500}
 .tarefas header button{display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--fg-dadae5,#dadae5);font-size:19px;line-height:1}
 .tarefas header button:hover{background:var(--ui-ffffff17,#ffffff17);color:var(--fg-ffffff,white)}
@@ -22,6 +22,11 @@
 .tarefas li.ok .t-icone:after{content:'';position:absolute;left:8px;top:5px;width:6px;height:11px;border:solid var(--ui-17371b,#17371b);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .tarefas li.erro .t-icone{background:var(--bg-a62e44,#a62e44)}
 .tarefas li.erro .t-icone:after{content:'!';position:absolute;inset:0;display:grid;place-items:center;color:var(--fg-ffffff,white);font-size:14px;font-weight:600}
+/* concluída: o X substitui o ícone ao passar o mouse (ou com foco), como no Google Drive */
+.tarefas .t-remover{grid-column:2;grid-row:1/3;display:none;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:var(--muted,var(--fg-626266,#626266));color:var(--bg-ffffff,white)}
+.tarefas .t-remover svg{width:14px;height:14px}
+.tarefas li:is(.ok,.erro):is(:hover,:focus-within) .t-remover{display:grid}
+.tarefas li:is(.ok,.erro):is(:hover,:focus-within) .t-icone{visibility:hidden}
 @keyframes tarefas-gira{to{transform:rotate(1turn)}}
 @keyframes tarefas-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* com o painel aberto: a barra de ação inferior abre espaço à direita e a página ganha espaço no fim */

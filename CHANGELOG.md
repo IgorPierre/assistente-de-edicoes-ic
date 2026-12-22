@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.19.0 — Vídeos numerados, fundo desfocado nas Imagens e painel de tarefas — 22/12/2026
+
+- Vídeos: com "Manter os nomes originais dos arquivos" marcado, a nova opção "Numerar" salva como "VT 1 - nome original", "VT 2 - …", na ordem da fila.
+- Imagens: "Desfocar fundo" passa a aparecer também nas opções de fundo das imagens.
+- Painel de tarefas: no modo escuro o cabeçalho ficava branco com letra branca; agora fica escuro e legível.
+- Painel de tarefas: cada tarefa concluída ganha um X (ao passar o mouse) para tirá-la da lista, como no Google Drive.
+
 ## 1.18.1 — Ofertas: foto embaixo do selo de preço — 19/12/2026
 
 - Na leitura de encartes com grade densa, uma oferta sem foto acima do selo agora pega a foto logo abaixo dele. No encarte de Natal da Uniforça, a faixa de vinhos e destilados do rodapé tem as garrafas embaixo dos selos, e a importação parava em "Não foi possível isolar a foto de Vinho Brasileiro Almaden Frisante 750ml (Tipos)".
