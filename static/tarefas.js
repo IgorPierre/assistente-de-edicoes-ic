@@ -58,7 +58,8 @@ window.IndoorTarefas = (() => {
     if (!painel) montar();
     const id = ++seq;
     const li = document.createElement('li');
-    li.innerHTML = '<span class="t-nome"></span><span class="t-detalhe"></span><span class="t-icone" aria-hidden="true"></span>';
+    li.innerHTML = '<span class="t-nome"></span><span class="t-detalhe"></span><span class="t-icone" aria-hidden="true"></span>'
+      + `<button type="button" class="t-remover" aria-label="Remover da lista">${icon('x')}</button>`;
     li.querySelector('.t-nome').textContent = nome;
     li.title = nome;
     lista.prepend(li);
@@ -75,6 +76,7 @@ window.IndoorTarefas = (() => {
       falhar(texto = 'Não foi possível concluir') { t.estado = 'erro'; li.classList.remove('ok'); li.classList.add('erro'); t.detalhe(texto); li.title = texto; atualizar(); return t; },
       aoClicar(fn) { li.classList.add('clicavel'); li.tabIndex = 0; li.onclick = fn; li.onkeydown = (e) => e.key === 'Enter' && fn(); return t; },
     };
+    li.querySelector('.t-remover').onclick = (e) => { e.stopPropagation(); li.remove(); tarefas.delete(id); atualizar(); };
     t.detalhe(detalhe).progresso(null);
     tarefas.set(id, t);
     minimizar(false);

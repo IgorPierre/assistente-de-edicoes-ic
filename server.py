@@ -591,6 +591,8 @@ def api(method, path, query, raw, environ=None, background=False):
             raise ValueError('Exporte vídeos em MP4 e imagens em JPG ou PNG, em lotes separados.')
         original_names = value.get('originalNames',False)
         if not isinstance(original_names,bool): raise ValueError('Opção de nomes originais inválida.')
+        numbered = value.get('numbered',False)
+        if not isinstance(numbered,bool): raise ValueError('Opção de numeração inválida.')
         template = value.get('template')
         if original_names:
             template = None
@@ -605,6 +607,7 @@ def api(method, path, query, raw, environ=None, background=False):
             number = (' '+str(m['number'])) if value.get('queue') else (' '+str(i+1) if len(media)>1 else '')
             if original_names:
                 base = m['name'] if m['kind']=='composition' else Path(m['name'].replace('\\','/')).stem
+                if numbered: base = f"VT {m.get('number',i+1)} - {base}"
                 base = clean(base[:90])
                 name = base
                 suffix = 2

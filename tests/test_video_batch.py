@@ -16,6 +16,12 @@ class OriginalVideoNamesTests(unittest.TestCase):
             result=api('/api/plan',dict(job=job['id'],queue=True,folder=folder,format='mp4',originalNames=True,template='Ignorado'))
         self.assertEqual([f['name'] for f in result['files']],['red.mp4','blue.mp4'])
 
+    def test_numbered_original_names(self):
+        job=ProjectQueueTests().queued()
+        with tempfile.TemporaryDirectory() as folder:
+            result=api('/api/plan',dict(job=job['id'],queue=True,folder=folder,format='mp4',originalNames=True,numbered=True))
+        self.assertEqual([f['name'] for f in result['files']],['VT 1 - red.mp4','VT 2 - blue.mp4'])
+
     def test_repeated_source_is_numbered_without_collision(self):
         job=ProjectQueueTests().queued()
         duplicate=copy.deepcopy(job['meta']['exportQueue'][0]);duplicate.update(id=uid(),number=3)
